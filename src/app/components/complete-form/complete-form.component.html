@@ -1,0 +1,125 @@
+<div class="form-container">
+  <div class="form-card">
+    <h2 class="form-title">Formulario de Registro</h2>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input
+          type="text"
+          id="nombre"
+          formControlName="nombre"
+          class="form-control"
+          [class.invalid]="nombre?.invalid && nombre?.touched"
+        />
+        <div class="error-message" *ngIf="nombre?.invalid && nombre?.touched">
+          <span *ngIf="nombre?.errors?.['required']"
+            >El nombre es requerido</span
+          >
+          <span *ngIf="nombre?.errors?.['minlength']">Minimo 3 caracteres</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fecha">Fecha:</label>
+        <input
+          type="date"
+          id="fecha"
+          formControlName="fecha"
+          class="form-control"
+          [class.invalid]="fecha?.invalid && fecha?.touched"
+        />
+        <div class="error-message" *ngIf="fecha?.invalid && fecha?.touched">
+          La fecha es requerida
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-control"
+          [class.invalid]="email?.invalid && email?.touched"
+        />
+        <div class="error-message" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">El email es requerido</span>
+          <span *ngIf="email?.errors?.['email']">Email invalido</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="textoLargo">Texto largo:</label>
+        <textarea
+          id="textoLargo"
+          formControlName="textoLargo"
+          class="form-control textarea"
+          rows="5"
+          [class.invalid]="textoLargo?.invalid && textoLargo?.touched"
+        ></textarea>
+        <div class="character-count">{{ caracteresRestantes }} / 500</div>
+        <div
+          class="error-message"
+          *ngIf="textoLargo?.invalid && textoLargo?.touched"
+        >
+          <span *ngIf="textoLargo?.errors?.['required']"
+            >Este campo es requerido</span
+          >
+          <span *ngIf="textoLargo?.errors?.['maxlength']"
+            >Maximo 500 caracteres</span
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="categoria">Categoria:</label>
+        <select
+          id="categoria"
+          formControlName="categoria"
+          class="form-control"
+          [class.invalid]="categoria?.invalid && categoria?.touched"
+        >
+          <option value="">Seleccione una categoria</option>
+          <option *ngFor="let cat of categorias" [value]="cat">
+            {{ cat }}
+          </option>
+        </select>
+        <div
+          class="error-message"
+          *ngIf="categoria?.invalid && categoria?.touched"
+        >
+          Debe seleccionar una categoria
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Genero:</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" formControlName="genero" value="Hombre" />
+            <span>Hombre</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" formControlName="genero" value="Mujer" />
+            <span>Mujer</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" formControlName="genero" value="Otro" />
+            <span>Otro</span>
+          </label>
+        </div>
+        <div class="error-message" *ngIf="genero?.invalid && genero?.touched">
+          Debe seleccionar un genero
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
